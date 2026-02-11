@@ -1,0 +1,25 @@
+import os
+import meraki
+
+API_KEY = os.environ.get("MERAKI_API_KEY")
+if not API_KEY:
+    raise SystemExit("MERAKI_API_KEY not set")
+
+NETWORK_ID = "N_xxxxxxxxxxxxxxx"   # your network ID
+SSID_NUMBER = 1                   # Cotiviti-Guest
+
+dashboard = meraki.DashboardAPI(API_KEY, suppress_logging=False)
+
+response = dashboard.wireless.updateNetworkWirelessSsidTrafficShapingRules(
+    NETWORK_ID,
+    SSID_NUMBER,
+    rules=[],                      # no traffic shaping rules
+    perClientBandwidthLimits=None  # UNLIMITED
+ # bandwidthLimits={
+        #"limitDown": 25000,   # 25 Mbps download depending on the bandwidth limit change the number and remove "#" if specfific and put "#" in perClientBandwidthLimits=None
+       # "limitUp": 25000  
+   #}
+)
+
+print("Guest SSID bandwidth set to UNLIMITED")
+
