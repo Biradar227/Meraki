@@ -1,0 +1,29 @@
+import os
+import meraki
+
+# Correct environment variable name
+API_KEY = os.environ.get("MERAKI_API_KEY")
+
+# If not found, print error message
+if not API_KEY:
+    print("ERROR: MERAKI_API_KEY environment variable not set.")
+    print("Use: set MERAKI_API_KEY=your_key_here")
+    exit(1)
+
+ORG_ID = 111111111  # org ID
+
+# Create dashboard API session
+dashboard = meraki.DashboardAPI(api_key=API_KEY, suppress_logging=False)
+
+# Fetch networks
+networks = dashboard.organizations.getOrganizationNetworks(ORG_ID)
+
+# Print all networks
+for net in networks:
+    print(net["id"], "-", net.get("name"))
+
+# Filter networks containing "Cotiviti-Coimbatore"
+print("\nNetworks matching 'cotiviti-coimbatore':")
+for net in networks:
+    if "yoy company name and location " in net.get("name", "").lower():
+        print(net["id"], "-", net["name"])
