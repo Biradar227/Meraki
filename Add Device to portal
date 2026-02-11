@@ -1,0 +1,38 @@
+import os
+import meraki
+
+# Load API key from environment variable
+API_KEY = os.environ.get("MERAKI_API_KEY")
+
+if not API_KEY:
+    print("ERROR: MERAKI_API_KEY not set.")
+    exit(1)
+
+# target Meraki network ID
+NETWORK_ID = "N_11111111111111111111"    # Network ID
+
+# Device serial numbers
+serials = [
+    "AAA-AAA-AAA",      # device serial no.
+    "AAA-AAA-AAA",
+]
+
+# Initialize Meraki Dashboard session
+dashboard = meraki.DashboardAPI(
+    api_key=API_KEY,
+    suppress_logging=False,
+    wait_on_rate_limit=True
+)
+
+# Claim devices into the network
+try:
+    response = dashboard.networks.claimNetworkDevices(
+        NETWORK_ID,
+        serials=serials
+    )
+    print("Claim response:", response)
+
+except meraki.APIError as e:
+    print("Meraki API Error:", e)
+except Exception as e:
+    print("Error:", e)
