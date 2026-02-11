@@ -1,0 +1,8 @@
+import os, meraki
+
+dash = meraki.DashboardAPI(os.environ["MERAKI_API_KEY"])
+NETWORK_ID = "N_xxxxxxxxxxxxx"   # Network ID of the office
+
+ssids = dash.wireless.getNetworkWirelessSsids(NETWORK_ID)
+for s in ssids:
+    print(s["number"], "-", s["name"])
